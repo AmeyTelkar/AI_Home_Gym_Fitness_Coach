@@ -1,0 +1,32 @@
+# Ignore everything in the root
+/*
+
+# Except for these directories and files
+!/frontend/
+!/backend/
+!/assets/
+!/README.md
+!/.gitignore
+
+# Ignore standard python, node environments and build outputs
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+*.log
+*.pt
+*.pdf
+*.doc
+*.docx
+*.ipynb
+*.mp4
+*.avi
+*.mov
+*.mkv
+.DS_Store
+*.pth
+*.jpg
+*.txt
+!requirements.txt

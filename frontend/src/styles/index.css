@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── KinetiX Design System ─────────────────────────── */
+
+:root {
+  --primary: #1D9E75;
+  --primary-glow: rgba(29, 158, 117, 0.25);
+  --danger: #E24B4A;
+  --warning: #BA7517;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface2: #242424;
+  --border: #2e2e2e;
+  --text1: #f0f0f0;
+  --text2: #888888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text1);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Scrollbar ─────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text2);
+}
+
+/* ── Animations ─────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--primary-glow); }
+  50%      { box-shadow: 0 0 24px var(--primary-glow); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes score-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-score-pop {
+  animation: score-pop 0.3s ease-out;
+}
+
+/* ── Skeleton Loading ─────────────────────────── */
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Glass Card ─────────────────────────── */
+
+.glass-card {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* ── Score Number ─────────────────────────── */
+
+.score-number {
+  font-variant-numeric: tabular-nums;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Risk Bar ─────────────────────────── */
+
+.risk-bar-fill {
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* ── Button Styles ─────────────────────────── */
+
+.btn-primary {
+  @apply bg-primary text-white font-semibold px-6 py-3 rounded-xl
+         transition-all duration-200 hover:brightness-110
+         active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-danger {
+  @apply bg-danger text-white font-semibold px-6 py-3 rounded-xl
+         transition-all duration-200 hover:brightness-110
+         active:scale-95;
+}
+
+.btn-outline {
+  @apply border border-border-dark text-text2 font-medium px-4 py-2 rounded-lg
+         transition-all duration-200 hover:border-primary hover:text-primary;
+}
+
+/* ── Pill Badge ─────────────────────────── */
+
+.pill {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+         border border-border-dark text-text2 transition-colors duration-200;
+}
+
+.pill-primary {
+  @apply pill border-primary/30 text-primary bg-primary/10;
+}
+
+.pill-danger {
+  @apply pill border-danger/30 text-danger bg-danger/10;
+}
+
+.pill-warning {
+  @apply pill border-warning/30 text-warning bg-warning/10;
+}
+
+/* ── Video Container ─────────────────────────── */
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 4/3;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.video-container video,
+.video-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

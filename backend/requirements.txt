@@ -1,0 +1,15 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+motor==3.4.0
+pymongo==4.7.2
+python-multipart==0.0.9
+# torch==2.3.0+cu121
+# torchvision==0.18.0+cu121
+ultralytics==8.2.0
+mediapipe==0.10.14
+opencv-python==4.9.0.80
+numpy==1.26.4
+scikit-learn==1.4.2
+scipy==1.13.0
+tqdm==4.66.4
+reportlab==4.1.0

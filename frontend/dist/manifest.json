@@ -1,0 +1,10 @@
+{
+  "name": "KinetiX",
+  "short_name": "KinetiX",
+  "description": "AI Biomechanical Coach — Real-time exercise form analysis and coaching",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1D9E75",
+  "background_color": "#0f0f0f",
+  "icons": []
+}
